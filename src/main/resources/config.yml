@@ -1,0 +1,108 @@
+# ===========================================================================
+#  DonutCore - main configuration
+#  Most feature-specific options live in their own files:
+#    shops.yml  shards.yml  spawners.yml  economy.yml  auctionhouse.yml
+#    leaderboards.yml
+# ===========================================================================
+
+# Storage backend. Async operations are used regardless of backend.
+storage:
+  # SQLITE (default, zero-config) or MYSQL (MySQL / MariaDB)
+  type: SQLITE
+  # SQLite file (relative to the plugin data folder)
+  sqlite-file: donutcore.db
+  mysql:
+    host: 127.0.0.1
+    port: 3306
+    database: donutcore
+    username: root
+    password: "changeme"
+    # HikariCP pool settings - tuned for 200+ players
+    pool-size: 12
+    minimum-idle: 4
+    connection-timeout-ms: 8000
+    use-ssl: false
+
+# How often (in seconds) cached player data is flushed to disk.
+autosave-interval-seconds: 300
+
+# Default locale strings. Supports MiniMessage formatting.
+# Placeholders available per message are documented inline.
+messages:
+  prefix: "<gradient:#f6d365:#fda085><bold>Donut</bold></gradient> <dark_gray>»</dark_gray> "
+  no-permission: "<red>You don't have permission to do that."
+  player-only: "<red>This command can only be run by a player."
+  player-not-found: "<red>Player <yellow><name></yellow> was not found."
+  invalid-number: "<red>'<input>' is not a valid number."
+  reload-success: "<green>DonutCore configuration reloaded."
+  usage: "<red>Usage: <yellow><usage></yellow>"
+
+  # --- Economy ---
+  balance-self: "<gray>Your balance: <green><amount></green>"
+  balance-other: "<gray><name>'s balance: <green><amount></green>"
+  insufficient-funds: "<red>You don't have enough money."
+  pay-disabled: "<red>Payments are currently disabled."
+  pay-too-small: "<red>The amount is below the minimum allowed."
+  pay-sent: "<green>You paid <yellow><amount></yellow> to <yellow><name></yellow>."
+  pay-received: "<green>You received <yellow><amount></yellow> from <yellow><name></yellow>."
+  pay-self: "<red>You cannot pay yourself."
+  sold-items: "<green>Sold <yellow><count></yellow> item(s) for <green><amount></green>."
+  nothing-to-sell: "<red>You have nothing matching that to sell."
+  not-sellable: "<red>That item cannot be sold here."
+  sellmulti-current: "<gray>Your sell multiplier level is <yellow><level></yellow> (<green><multiplier>x</green>)."
+
+  # --- Shop ---
+  shop-bought: "<green>Bought <yellow><amount>x <item></yellow> for <green><price></green>."
+  shop-sold: "<green>Sold <yellow><amount>x <item></yellow> for <green><price></green>."
+  shop-not-buyable: "<red>That item is not for sale."
+  shop-not-sellable: "<red>That item cannot be sold here."
+  not-enough-items: "<red>You don't have enough of that item."
+  inventory-full: "<red>Your inventory is full."
+
+  # --- Shards ---
+  shards-balance: "<gray>You have <light_purple><amount></light_purple> shards."
+  shards-balance-other: "<gray><name> has <light_purple><amount></light_purple> shards."
+  shards-bought: "<green>Purchased <yellow><item></yellow> for <light_purple><price></light_purple> shards."
+  shards-insufficient: "<red>You don't have enough shards."
+  shards-given: "<green>Gave <light_purple><amount></light_purple> shards to <yellow><name></yellow>."
+  shards-taken: "<green>Took <light_purple><amount></light_purple> shards from <yellow><name></yellow>."
+  shards-set: "<green>Set <yellow><name></yellow>'s shards to <light_purple><amount></light_purple>."
+
+  # --- Auction House ---
+  ah-listed: "<green>Listed your item for <green><price></green>. (fee: <yellow><fee></yellow>)"
+  ah-no-item: "<red>You must hold an item to list it."
+  ah-price-range: "<red>That price is outside the allowed range."
+  ah-cant-afford-fee: "<red>You can't afford the listing fee."
+  ah-too-many-listings: "<red>You have reached your maximum number of listings."
+  ah-item-moved: "<red>Listing failed - your item could not be taken."
+  ah-listing-gone: "<red>That listing is no longer available."
+  ah-own-listing: "<red>You cannot buy your own listing."
+  ah-bought: "<green>You purchased the item for <green><price></green>."
+  ah-collected: "<green>Collected items from the auction house."
+  ah-nothing-to-collect: "<gray>You have nothing to collect."
+  ah-sold-notify: "<green>Your auction sold for <green><amount></green>!"
+
+  # --- Spawners ---
+  spawner-placed: "<green>Placed a <yellow><type></yellow> spawner."
+  spawner-collected: "<green>Collected <yellow><amount></yellow> resources."
+  spawner-empty: "<gray>This spawner has nothing stored yet."
+  spawner-stacked: "<green>Stacked spawner - now <yellow><size></yellow>x."
+  spawner-removed: "<gray>Spawner removed."
+  spawner-autodrop-on: "<green>Auto-drop enabled for this spawner."
+  spawner-autodrop-off: "<gray>Auto-drop disabled for this spawner."
+  spawner-not-owner: "<red>You don't own this spawner."
+  spawner-given: "<green>Gave <yellow><amount></yellow>x <yellow><type></yellow> spawner to <yellow><name></yellow>."
+
+  # --- Stats / Leaderboard ---
+  stats-header: "<gradient:#f6d365:#fda085><bold>Stats - <name></bold></gradient>"
+  leaderboard-header: "<gradient:#f6d365:#fda085><bold><board></bold></gradient>"
+
+# Locale-style number formatting for currency / large numbers.
+formatting:
+  # Symbol shown before money amounts.
+  currency-symbol: "$"
+  # Compact suffixes for big numbers shown on leaderboards & GUIs.
+  use-compact-numbers: true
+  decimal-places: 2
+
+debug: false

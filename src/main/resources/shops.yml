@@ -1,0 +1,89 @@
+# ===========================================================================
+#  GUI Shop (/shop)
+#  Main menu uses a Totem of Undying icon. Each category is its own paged GUI.
+#  Every item has buy/sell prices; set a price to -1 to disable that action.
+# ===========================================================================
+
+main-menu:
+  title: "<gradient:#f6d365:#fda085><bold>Server Shop"
+  rows: 3
+  # Filler item placed in every empty slot. Set material to AIR to disable.
+  filler:
+    material: GRAY_STAINED_GLASS_PANE
+    name: " "
+  icon: TOTEM_OF_UNDYING
+  # The category buttons shown on the main menu.
+  buttons:
+    gear:
+      slot: 10
+      icon: DIAMOND_CHESTPLATE
+      name: "<aqua><bold>Gear Shop"
+      lore:
+        - "<gray>Armor, weapons & tools"
+      category: gear
+    food:
+      slot: 11
+      icon: COOKED_BEEF
+      name: "<gold><bold>Food Shop"
+      lore:
+        - "<gray>Eat up!"
+      category: food
+    nether:
+      slot: 13
+      icon: NETHERRACK
+      name: "<red><bold>Nether Shop"
+      lore:
+        - "<gray>Blaze rods, quartz & more"
+      category: nether
+    end:
+      slot: 15
+      icon: END_STONE
+      name: "<dark_purple><bold>End Shop"
+      lore:
+        - "<gray>Pearls, shulkers & elytra"
+      category: end
+    shard:
+      slot: 16
+      icon: NETHER_STAR
+      name: "<light_purple><bold>Shard Shop"
+      lore:
+        - "<gray>Spend your shards"
+      # Special handler: opens the shard shop instead of a category.
+      command: "shardshop"
+
+# Category pages. material/price/sell are required per entry.
+categories:
+  gear:
+    title: "<aqua><bold>Gear Shop"
+    rows: 6
+    items:
+      diamond-sword:    { slot: 10, material: DIAMOND_SWORD,      buy: 800,  sell: 200 }
+      diamond-pickaxe:  { slot: 11, material: DIAMOND_PICKAXE,    buy: 800,  sell: 200 }
+      diamond-chestplate:{ slot: 12, material: DIAMOND_CHESTPLATE, buy: 1600, sell: 400 }
+      shield:           { slot: 13, material: SHIELD,             buy: 150,  sell: 30  }
+      bow:              { slot: 14, material: BOW,                buy: 120,  sell: 25  }
+      arrow:            { slot: 15, material: ARROW, amount: 16,  buy: 40,   sell: 4   }
+  food:
+    title: "<gold><bold>Food Shop"
+    rows: 3
+    items:
+      cooked-beef:      { slot: 10, material: COOKED_BEEF, amount: 16, buy: 64,  sell: 16 }
+      golden-carrot:    { slot: 11, material: GOLDEN_CARROT, amount: 16, buy: 240, sell: 60 }
+      bread:            { slot: 12, material: BREAD, amount: 16, buy: 32,  sell: 8  }
+      golden-apple:     { slot: 13, material: GOLDEN_APPLE,    buy: 200, sell: 50 }
+  nether:
+    title: "<red><bold>Nether Shop"
+    rows: 3
+    items:
+      blaze-rod:        { slot: 10, material: BLAZE_ROD,       buy: 60,  sell: 18 }
+      quartz:           { slot: 11, material: QUARTZ, amount: 16, buy: 96, sell: 24 }
+      gold-ingot:       { slot: 12, material: GOLD_INGOT,      buy: 100, sell: 25 }
+      magma-cream:      { slot: 13, material: MAGMA_CREAM,     buy: 40,  sell: 10 }
+  end:
+    title: "<dark_purple><bold>End Shop"
+    rows: 3
+    items:
+      ender-pearl:      { slot: 10, material: ENDER_PEARL, amount: 4, buy: 160, sell: 40 }
+      shulker-shell:    { slot: 11, material: SHULKER_SHELL,  buy: 400, sell: 100 }
+      chorus-fruit:     { slot: 12, material: CHORUS_FRUIT, amount: 16, buy: 80, sell: 20 }
+      elytra:           { slot: 13, material: ELYTRA,         buy: 25000, sell: -1 }

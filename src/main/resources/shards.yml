@@ -1,0 +1,59 @@
+# ===========================================================================
+#  Shard system & shard shop
+# ===========================================================================
+
+rewards:
+  per-player-kill: 10
+  per-mob-kill: 1
+  # Optionally exclude certain mob types from giving shards.
+  excluded-mobs: []   # e.g. [ARMOR_STAND, VILLAGER]
+
+shop:
+  title: "<dark_purple><bold>Shard Shop"
+  rows: 6
+  # Default price applied to any spawner entry that omits 'price'.
+  default-spawner-price: 500
+
+  # Categories shown in the shop. Each category is its own page.
+  categories:
+    spawners:
+      display-name: "<aqua>Spawners"
+      icon: SPAWNER
+      slot: 11
+      items:
+        skeleton-spawner:
+          spawner-type: SKELETON      # links to spawners.yml types
+          price: 500
+        iron-golem-spawner:
+          spawner-type: IRON_GOLEM
+          price: 500
+        blaze-spawner:
+          spawner-type: BLAZE
+          price: 500
+        zombified-piglin-spawner:
+          spawner-type: ZOMBIFIED_PIGLIN
+          price: 500
+        pig-spawner:
+          spawner-type: PIG
+          price: 500
+        creeper-spawner:
+          spawner-type: CREEPER
+          price: 500
+    consumables:
+      display-name: "<green>Consumables"
+      icon: GOLDEN_APPLE
+      slot: 13
+      items:
+        golden-apple:
+          material: GOLDEN_APPLE
+          amount: 1
+          price: 50
+        ender-pearl:
+          material: ENDER_PEARL
+          amount: 4
+          price: 40
+    cosmetics:
+      display-name: "<light_purple>Cosmetics"
+      icon: NETHER_STAR
+      slot: 15
+      items: {}

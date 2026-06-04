@@ -1,0 +1,60 @@
+# ===========================================================================
+#  Economy configuration
+# ===========================================================================
+
+# Balance new players start with.
+starting-balance: 100.0
+
+# Vault: register DonutCore as the economy provider so EconomyShopGUI and any
+# other Vault-aware plugin uses this balance. Set false to let another
+# economy plugin own balances (DonutCore will then read through Vault).
+register-vault-provider: true
+
+# /pay settings
+pay:
+  enabled: true
+  minimum-amount: 1.0
+  # Percentage tax taken from each payment (0 = none).
+  tax-percent: 0.0
+
+# -------------------------------------------------------------------------
+#  Sell system. Used by /sell, /sellall and spawner -> sell flows.
+#  Keys are Bukkit Material names. Value is the base price for ONE item.
+#  The final price = base-value * sellmulti-multiplier.
+# -------------------------------------------------------------------------
+sell-values:
+  DIAMOND: 100.0
+  EMERALD: 60.0
+  GOLD_INGOT: 25.0
+  IRON_INGOT: 12.0
+  GOLD_NUGGET: 3.0
+  BONE: 2.0
+  BLAZE_ROD: 18.0
+  GUNPOWDER: 6.0
+  PORKCHOP: 4.0
+  COOKED_PORKCHOP: 7.0
+  COAL: 3.0
+  REDSTONE: 2.0
+  LAPIS_LAZULI: 4.0
+  NETHERITE_INGOT: 1500.0
+
+# -------------------------------------------------------------------------
+#  Sell multiplier tiers. A player's tier is stored per-player and can be
+#  granted with /shardadmin or your own ranks plugin via permissions.
+#  Permission donutcore.sellmulti.<level> also forces that level if higher.
+# -------------------------------------------------------------------------
+sellmulti:
+  default-level: 0
+  levels:
+    0:
+      multiplier: 1.0
+      display: "&7No bonus"
+    1:
+      multiplier: 1.2
+      display: "&a+20%"
+    2:
+      multiplier: 1.5
+      display: "&a+50%"
+    3:
+      multiplier: 2.0
+      display: "&a+100%"

@@ -1,0 +1,36 @@
+# ===========================================================================
+#  Auction House (/ah)  - DonutSMP style
+# ===========================================================================
+
+gui:
+  browse-title: "<gold><bold>Auction House"
+  expired-title: "<red><bold>Expired Listings"
+  rows: 6
+
+# Fee charged when a player lists an item. Either flat, percent, or both.
+listing-fee:
+  flat: 50.0
+  # Percentage of the asking price (0-100).
+  percent: 2.0
+
+# How long a listing stays active before expiring (minutes).
+expiration-minutes: 4320   # 3 days
+
+# Limits
+max-listings-per-player: 7
+minimum-price: 1.0
+maximum-price: 1000000000.0
+
+# Tax taken from the seller's payout when an item sells (percent).
+sale-tax-percent: 0.0
+
+# Categories used for the filter buttons. Each maps to Bukkit materials by a
+# simple heuristic (the category an item lands in is computed at list time).
+categories:
+  - ALL
+  - BLOCKS
+  - COMBAT
+  - TOOLS
+  - FOOD
+  - SPAWNERS
+  - MISC

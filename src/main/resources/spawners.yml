@@ -1,0 +1,56 @@
+# ===========================================================================
+#  Custom resource spawners
+#  These spawners DO NOT spawn mobs. They accumulate resources internally.
+#  Right-click to collect. Sneak + right-click with a matching spawner item
+#  to stack. Stacking multiplies production proportionally.
+# ===========================================================================
+
+# Global tick rate for production (in server ticks). 20 ticks = 1 second.
+# Production is batched on this interval to keep TPS impact at zero.
+production-interval-ticks: 100   # every 5 seconds
+
+# A single collection can hold up to this many items (2 double chests).
+# 2 double chests = 2 * 54 slots * 64 = 6912 items.
+max-stored-items: 6912
+
+# Max spawners that can be stacked into one block.
+max-stack-size: 100
+
+# Whether auto-drop defaults to ON for newly placed spawners.
+auto-drop-default: false
+
+# When auto-drop is on, items spawn at this offset above the spawner block.
+auto-drop-offset-y: 1.0
+
+types:
+  SKELETON:
+    display-name: "<white>Skeleton Spawner"
+    icon: SKELETON_SPAWN_EGG
+    produces: BONE
+    # Items produced per single (un-stacked) spawner per production tick.
+    amount-per-tick: 1
+  IRON_GOLEM:
+    display-name: "<gray>Iron Golem Spawner"
+    icon: IRON_INGOT
+    produces: IRON_INGOT
+    amount-per-tick: 1
+  BLAZE:
+    display-name: "<gold>Blaze Spawner"
+    icon: BLAZE_SPAWN_EGG
+    produces: BLAZE_ROD
+    amount-per-tick: 1
+  ZOMBIFIED_PIGLIN:
+    display-name: "<yellow>Zombified Piglin Spawner"
+    icon: ZOMBIFIED_PIGLIN_SPAWN_EGG
+    produces: GOLD_NUGGET
+    amount-per-tick: 2
+  PIG:
+    display-name: "<light_purple>Pig Spawner"
+    icon: PIG_SPAWN_EGG
+    produces: PORKCHOP
+    amount-per-tick: 2
+  CREEPER:
+    display-name: "<green>Creeper Spawner"
+    icon: CREEPER_SPAWN_EGG
+    produces: GUNPOWDER
+    amount-per-tick: 1

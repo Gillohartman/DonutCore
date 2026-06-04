@@ -1,0 +1,137 @@
+name: DonutCore
+version: '${version}'
+main: net.donutcore.DonutCore
+api-version: '1.21'
+authors: [DonutCore]
+description: All-in-one economy, shards, spawners, auction house, shops, leaderboards and stats.
+website: https://example.com
+softdepend:
+  - Vault
+  - PlaceholderAPI
+  - TAB
+  - EconomyShopGUI
+loadbefore:
+  - EconomyShopGUI
+
+commands:
+  # ---- Economy ----
+  balance:
+    description: Check a balance.
+    aliases: [bal, money]
+    usage: /balance [player]
+    permission: donutcore.economy.balance
+  pay:
+    description: Pay another player.
+    usage: /pay <player> <amount>
+    permission: donutcore.economy.pay
+  sell:
+    description: Sell the item in your hand.
+    usage: /sell
+    permission: donutcore.economy.sell
+  sellall:
+    description: Sell all sellable items in your inventory.
+    usage: /sellall
+    permission: donutcore.economy.sellall
+  sellmulti:
+    description: View / use your sell multiplier.
+    usage: /sellmulti
+    permission: donutcore.economy.sellmulti
+  # ---- Shards ----
+  shards:
+    description: Check shard balance.
+    usage: /shards [player]
+    permission: donutcore.shards.use
+  shardshop:
+    description: Open the shard shop.
+    usage: /shardshop
+    permission: donutcore.shards.shop
+  shardadmin:
+    description: Administrate the shard shop & balances.
+    usage: /shardadmin <...>
+    permission: donutcore.shards.admin
+  # ---- Auction House ----
+  ah:
+    description: Open the auction house.
+    aliases: [auction, auctionhouse]
+    usage: /ah [sell|browse|expired|collect]
+    permission: donutcore.auction.use
+  # ---- Shops ----
+  shop:
+    description: Open the main shop.
+    usage: /shop
+    permission: donutcore.shop.use
+  # ---- Leaderboards & stats ----
+  leaderboard:
+    description: View leaderboards.
+    aliases: [top, lb]
+    usage: /leaderboard [type]
+    permission: donutcore.leaderboard.use
+  stats:
+    description: View your statistics.
+    usage: /stats [player]
+    permission: donutcore.stats.use
+  # ---- Admin / spawners ----
+  donutcore:
+    description: Plugin admin command.
+    aliases: [dcore, dc]
+    usage: /donutcore <reload|givespawner|...>
+    permission: donutcore.admin
+
+permissions:
+  donutcore.*:
+    description: Grants every DonutCore permission.
+    default: op
+    children:
+      donutcore.admin: true
+      donutcore.economy.*: true
+      donutcore.shards.*: true
+      donutcore.auction.*: true
+      donutcore.shop.use: true
+      donutcore.leaderboard.use: true
+      donutcore.stats.use: true
+      donutcore.spawner.place: true
+      donutcore.spawner.collect: true
+      donutcore.spawner.stack: true
+      donutcore.spawner.autodrop: true
+  donutcore.economy.*:
+    default: true
+    children:
+      donutcore.economy.balance: true
+      donutcore.economy.balance.others: false
+      donutcore.economy.pay: true
+      donutcore.economy.sell: true
+      donutcore.economy.sellall: true
+      donutcore.economy.sellmulti: true
+  donutcore.economy.balance: { default: true }
+  donutcore.economy.balance.others: { default: op }
+  donutcore.economy.pay: { default: true }
+  donutcore.economy.sell: { default: true }
+  donutcore.economy.sellall: { default: true }
+  donutcore.economy.sellmulti: { default: true }
+  donutcore.shards.*:
+    default: op
+    children:
+      donutcore.shards.use: true
+      donutcore.shards.shop: true
+      donutcore.shards.admin: true
+  donutcore.shards.use: { default: true }
+  donutcore.shards.shop: { default: true }
+  donutcore.shards.admin: { default: op }
+  donutcore.auction.*:
+    default: true
+    children:
+      donutcore.auction.use: true
+      donutcore.auction.sell: true
+      donutcore.auction.admin: false
+  donutcore.auction.use: { default: true }
+  donutcore.auction.sell: { default: true }
+  donutcore.auction.admin: { default: op }
+  donutcore.shop.use: { default: true }
+  donutcore.leaderboard.use: { default: true }
+  donutcore.stats.use: { default: true }
+  donutcore.stats.others: { default: op }
+  donutcore.spawner.place: { default: true }
+  donutcore.spawner.collect: { default: true }
+  donutcore.spawner.stack: { default: true }
+  donutcore.spawner.autodrop: { default: true }
+  donutcore.admin: { default: op }

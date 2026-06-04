@@ -1,0 +1,46 @@
+# ===========================================================================
+#  Leaderboards (/leaderboard, /top)
+# ===========================================================================
+
+# How often (seconds) leaderboard data is recomputed from the database.
+refresh-interval-seconds: 120
+
+# Number of entries shown per board.
+top-size: 10
+
+gui:
+  title: "<gold><bold>Leaderboards"
+  rows: 3
+
+# Each board reads one column from the player stats table.
+boards:
+  balance:
+    display-name: "<green>Richest Players"
+    icon: GOLD_INGOT
+    slot: 10
+    column: balance
+    format: money
+  shards:
+    display-name: "<light_purple>Most Shards"
+    icon: NETHER_STAR
+    slot: 11
+    column: shards
+    format: integer
+  mob_kills:
+    display-name: "<red>Most Mob Kills"
+    icon: ZOMBIE_HEAD
+    slot: 12
+    column: mob_kills
+    format: integer
+  player_kills:
+    display-name: "<dark_red>Most Player Kills"
+    icon: DIAMOND_SWORD
+    slot: 13
+    column: player_kills
+    format: integer
+  spawner_production:
+    display-name: "<aqua>Most Spawner Production"
+    icon: SPAWNER
+    slot: 14
+    column: resources_produced
+    format: integer
